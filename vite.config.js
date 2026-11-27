@@ -12,7 +12,7 @@ function localApi() {
         const path = req.url.split('?')[0]
         if (!path.startsWith('/api/')) return next()
         try {
-          const mod = await server.ssrLoadModule(resolve(__dirname, '.' + path + '.js'))
+          const mod = await server.ssrLoadModule(resolve(import.meta.dirname, '.' + path + '.js'))
           let raw = ''
           for await (const chunk of req) raw += chunk
           try { req.body = raw ? JSON.parse(raw) : {} } catch { req.body = {} }
@@ -33,8 +33,8 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: {
-        main: resolve(__dirname, 'index.html'),
-        admin: resolve(__dirname, 'admin/index.html'),
+        main: resolve(import.meta.dirname, 'index.html'),
+        admin: resolve(import.meta.dirname, 'admin/index.html'),
       },
     },
   },

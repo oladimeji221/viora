@@ -2,6 +2,7 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 import Logo from './Logo.vue'
 
+const wordmark = `${import.meta.env.BASE_URL}brand/wordmark.webp`
 const props = defineProps({ sections: Array, current: String })
 const solid = ref(false)
 const onScroll = () => {
@@ -18,7 +19,7 @@ const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smoo
   <header class="bar" :class="{ solid }">
     <button class="brand" @click="go('entrance')" aria-label="Viora Luxury, back to the entrance">
       <Logo class="mark" />
-      <span class="wm">VIORA<small>LUXURY</small></span>
+      <img class="wm" :src="wordmark" alt="" aria-hidden="true" />
     </button>
     <nav>
       <button @click="go('directory')">Directory</button>
@@ -42,19 +43,17 @@ const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smoo
   position: fixed; top: 0; left: 0; right: 0; z-index: 30;
   display: flex; justify-content: space-between; align-items: center;
   padding: max(14px, env(safe-area-inset-top)) clamp(16px, 3vw, 36px) 14px;
-  transition: background .5s, backdrop-filter .5s, transform .6s var(--ease), opacity .6s;
+  transition: transform .6s var(--ease), opacity .6s;
   transform: translateY(-100%); opacity: 0;
 }
 .bar.solid {
   transform: none; opacity: 1;
-  background: linear-gradient(rgba(11,9,8,.85), rgba(11,9,8,.55));
-  backdrop-filter: blur(12px);
+  background: linear-gradient(rgba(11,9,8,.96), rgba(11,9,8,.86));
   border-bottom: 1px solid rgba(207,174,103,.15);
 }
 .brand { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0; }
-.mark { width: 30px; height: 30px; }
-.wm { display: grid; font-family: var(--serif); font-size: 1.25rem; letter-spacing: .18em; line-height: 1; text-align: left; }
-.wm small { font-size: .5rem; letter-spacing: .62em; color: var(--gold); margin-top: 3px; }
+.mark { width: auto; height: 34px; }
+.wm { height: 30px; width: auto; }
 nav { display: flex; gap: 4px; }
 nav button {
   background: none; border: 0; padding: 8px 12px; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--ivory-dim);

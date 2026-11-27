@@ -99,9 +99,9 @@ function move(e) {
           <div class="actions">
             <a class="btn gold" :href="singleOrderLink(p)" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.4-.3z"/></svg>
-              Order on WhatsApp
+              <span><span class="long">Order on </span>WhatsApp</span>
             </a>
-            <button class="btn" @click="toggle(p.code)">{{ has(p.code) ? '✓ In your tray' : '+ Add to viewing tray' }}</button>
+            <button class="btn" @click="toggle(p.code)">{{ has(p.code) ? '✓ In tray' : '+ Add to tray' }}</button>
           </div>
           <p class="note">Quote the product code and please confirm availability before making payment.</p>
         </div>
@@ -114,7 +114,7 @@ function move(e) {
 .overlay {
   position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
   padding: clamp(0px, 3vw, 40px);
-  background: rgba(6, 5, 4, .82); backdrop-filter: blur(10px);
+  background: rgba(6, 5, 4, .92);
 }
 .counter {
   position: relative; width: min(1180px, 100%); max-height: 100%; overflow: auto;
@@ -174,12 +174,18 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 4vw, 3r
 @media (max-width: 820px) {
   .overlay { padding: 0; place-items: end stretch; }
   .counter { grid-template-columns: 1fr; max-height: 100svh; height: 100svh; }
-  .stage { height: 56svh; }
-  .info { align-self: start; padding-top: 8px; padding-bottom: 40px; }
+  .gallery { padding: 0; gap: 14px; }
+  .stage { height: 54svh; border-radius: 0; }
+  .thumbs { padding: 0 var(--gutter); }
+  .info { align-self: start; padding: 20px var(--gutter) 0; }
+  h2 { font-size: 2rem; margin: .5rem 0 .7rem; }
+  .desc { line-height: 1.7; }
+  .close { top: max(14px, env(safe-area-inset-top)); }
   .actions {
-    position: sticky; bottom: 0; z-index: 3; margin: 0 -20px; padding: 12px 20px max(12px, env(safe-area-inset-bottom));
+    position: sticky; bottom: 0; z-index: 3; margin: 8px calc(-1 * var(--gutter)) 0; padding: 14px var(--gutter) max(16px, env(safe-area-inset-bottom));
     background: linear-gradient(rgba(13,10,8,.6), #0d0a08 35%); flex-wrap: nowrap;
   }
-  .actions .btn { flex: 1 1 0; padding-inline: .8em; font-size: .68rem; letter-spacing: .12em; }
+  .actions .btn { flex: 1 1 0; padding: 1.05em .6em; font-size: .68rem; letter-spacing: .14em; white-space: nowrap; }
+  .actions .btn.gold { flex: 1.25 1 0; }
 }
 </style>

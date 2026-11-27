@@ -1,68 +1,126 @@
 <script setup>
-import { ref, reactive, onMounted, onBeforeUnmount, computed } from 'vue'
+import { ref, onMounted, onBeforeUnmount } from 'vue'
 import { photo } from '../config'
 import Logo from './Logo.vue'
 
 const el = ref(null)
-const p = reactive({ v: 0 })
 const lit = ref(false)
 
 const clamp = (n) => Math.min(1, Math.max(0, n))
 const ease = (t) => t * t * (3 - 2 * t)
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2)
 
+// ── scroll-driven door + walk-in (CSS vars written directly, no re-render) ──
 let raf = 0
+let progress = 0
 function measure() {
   raf = 0
-  const r = el.value.getBoundingClientRect()
-  p.v = clamp(-r.top / (r.height - window.innerHeight))
+  const node = el.value
+  if (!node) return
+  const r = node.getBoundingClientRect()
+  progress = clamp(-r.top / (r.height - window.innerHeight))
+  const door = ease(clamp(progress / 0.45))
+  const walk = ease(clamp((progress - 0.25) / 0.75))
+  node.style.setProperty('--door', door.toFixed(4))
+  node.style.setProperty('--zoom', (1 + walk * walk * 2.6).toFixed(4))
+  node.style.setProperty('--veil', ease(clamp((progress - 0.5) / 0.4)).toFixed(4))
+  node.style.setProperty('--hint', (1 - clamp(progress / 0.08)).toFixed(4))
 }
 const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure) }
 
+// ── auto-entry: any scroll / swipe / key / tap plays the walk-in to Welcome ──
+let playing = false
+const entranceEnd = () => el.value.offsetTop + el.value.offsetHeight - window.innerHeight
+const welcomeTop = () => document.getElementById('welcome').offsetTop
+
+function glide(to, duration = 1500) {
+  if (playing) return
+  playing = true
+  const from = window.scrollY
+  const t0 = performance.now()
+  const step = (now) => {
+    const t = clamp((now - t0) / duration)
+    window.scrollTo({ top: from + (to - from) * easeInOut(t), behavior: 'instant' })
+    if (t < 1) requestAnimationFrame(step)
+    else setTimeout(() => (playing = false), 450)
+  }
+  requestAnimationFrame(step)
+}
+const enter = () => glide(welcomeTop())
+const leave = () => glide(0, 1400)
+
+// true while the visitor is somewhere inside the entrance sequence
+const inEntrance = () => window.scrollY < entranceEnd() - 2
+// true when standing at the top of Welcome and about to scroll back out
+const atWelcomeTop = () => Math.abs(window.scrollY - welcomeTop()) < 40
+
+function intent(dir, e) {
+  if (playing) { e?.cancelable && e.preventDefault(); return }
+  if (dir > 0 && inEntrance()) { e?.cancelable && e.preventDefault(); enter() }
+  else if (dir < 0 && (inEntrance() || atWelcomeTop()) && window.scrollY > 0) { e?.cancelable && e.preventDefault(); leave() }
+}
+
+const onWheel = (e) => { if (Math.abs(e.deltaY) > 2) intent(Math.sign(e.deltaY), e) }
+let touchY = null
+const onTouchStart = (e) => { touchY = e.touches[0].clientY }
+const onTouchMove = (e) => {
+  if (touchY == null) return
+  const dy = touchY - e.touches[0].clientY
+  if (playing || inEntrance() || (dy < 0 && atWelcomeTop())) {
+    if (Math.abs(dy) > 10) { intent(Math.sign(dy), e); touchY = null }
+    else if (e.cancelable && (playing || inEntrance())) e.preventDefault()
+  }
+}
+const onKey = (e) => {
+  if (e.target.closest?.('input, textarea, [role="dialog"]')) return
+  const down = ['ArrowDown', 'PageDown', ' ', 'Spacebar'].includes(e.key)
+  const up = ['ArrowUp', 'PageUp'].includes(e.key)
+  if (down || up) intent(down ? 1 : -1, e)
+}
+
+const opts = { passive: false }
 onMounted(() => {
   measure()
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll)
+  window.addEventListener('wheel', onWheel, opts)
+  window.addEventListener('touchstart', onTouchStart, { passive: true })
+  window.addEventListener('touchmove', onTouchMove, opts)
+  window.addEventListener('keydown', onKey)
   setTimeout(() => (lit.value = true), 250)
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
   window.removeEventListener('resize', onScroll)
+  window.removeEventListener('wheel', onWheel, opts)
+  window.removeEventListener('touchstart', onTouchStart)
+  window.removeEventListener('touchmove', onTouchMove, opts)
+  window.removeEventListener('keydown', onKey)
 })
 
-const vars = computed(() => {
-  const door = ease(clamp(p.v / 0.38))
-  const walk = ease(clamp((p.v - 0.22) / 0.78))
-  return {
-    '--door': door,
-    '--zoom': 1 + walk * walk * 7,
-    '--veil': clamp((p.v - 0.72) / 0.24),
-    '--hint': 1 - clamp(p.v / 0.08),
-  }
-})
+const wordmark = `${import.meta.env.BASE_URL}brand/wordmark.webp`
 
-const bokeh = Array.from({ length: 14 }, (_, i) => ({
-  left: `${i * 7.3 + 2}%`,
+const bokeh = Array.from({ length: 10 }, (_, i) => ({
+  left: `${i * 10 + 3}%`,
   top: `${12 + ((i * 37) % 50)}%`,
-  width: `${6 + ((i * 13) % 18)}px`,
-  animationDuration: `${4 + i * 0.4}s`,
+  width: `${8 + ((i * 13) % 18)}px`,
+  animationDuration: `${4 + i * 0.5}s`,
 }))
-
-const enter = () => document.getElementById('welcome')?.scrollIntoView({ behavior: 'smooth' })
 </script>
 
 <template>
-  <section id="entrance" ref="el" class="entrance" :class="{ lit }" :style="vars" aria-label="Viora Luxury boutique entrance">
+  <section id="entrance" ref="el" class="entrance" :class="{ lit }" aria-label="Viora Luxury boutique entrance">
     <div class="stage">
       <div class="sky" aria-hidden="true"><span v-for="(b, n) in bokeh" :key="n" class="bokeh" :style="b" /></div>
       <div class="street" aria-hidden="true" />
 
-      <div class="facade">
+      <div class="facade" @click="enter" role="button" tabindex="-1" aria-label="Step inside">
         <div class="cornice" />
         <header class="sign">
           <span class="sign-glow" aria-hidden="true" />
           <Logo class="sign-logo" />
-          <h1 class="sign-word"><span class="metal">VIORA</span></h1>
-          <p class="sign-sub">L U X U R Y</p>
+          <h1 class="sr-only">Viora Luxury</h1>
+          <img class="sign-word" :src="wordmark" alt="" aria-hidden="true" />
         </header>
 
         <div class="bays">
@@ -79,9 +137,7 @@ const enter = () => document.getElementById('welcome')?.scrollIntoView({ behavio
             <span class="sconce l" /><span class="sconce r" />
             <div class="door">
               <div class="interior">
-                <img :src="photo('img_9566')" alt="" aria-hidden="true" />
                 <span class="chandelier" />
-                <p class="script">Welcome</p>
               </div>
               <div class="leaf l"><span class="pane" /><span class="pull" /></div>
               <div class="leaf r">
@@ -108,7 +164,7 @@ const enter = () => document.getElementById('welcome')?.scrollIntoView({ behavio
       </div>
 
       <button class="hint" @click="enter">
-        <span class="eyebrow">Scroll to step inside</span>
+        <span class="eyebrow">Tap or scroll to enter</span>
         <span class="chev" />
       </button>
 
@@ -118,7 +174,7 @@ const enter = () => document.getElementById('welcome')?.scrollIntoView({ behavio
 </template>
 
 <style scoped>
-.entrance { position: relative; height: 270vh; scroll-snap-align: start; }
+.entrance { position: relative; height: 200vh; --door: 0; --zoom: 1; --veil: 0; --hint: 1; }
 .stage {
   position: sticky; top: 0; height: 100svh; overflow: hidden;
   background: radial-gradient(120% 80% at 50% 0%, #1b1520 0%, #0b090d 55%, #060506 100%);
@@ -130,7 +186,6 @@ const enter = () => document.getElementById('welcome')?.scrollIntoView({ behavio
   position: absolute;
   aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(circle, rgba(255, 200, 120, 0.55), transparent 70%);
-  filter: blur(1.5px);
   opacity: 0.5;
   animation: twinkle 5s ease-in-out infinite alternate;
 }
@@ -149,7 +204,7 @@ const enter = () => document.getElementById('welcome')?.scrollIntoView({ behavio
 .facade {
   position: absolute; left: 50%; bottom: 16svh;
   width: min(1120px, 96vw); height: min(76svh, 820px);
-  translate: -50% 0;
+  translate: -50% 0; cursor: pointer;
   display: grid; grid-template-rows: auto auto 1fr;
   background:
     linear-gradient(90deg, rgba(0,0,0,.35), transparent 8%, transparent 92%, rgba(0,0,0,.35)),
@@ -180,15 +235,15 @@ const enter = () => document.getElementById('welcome')?.scrollIntoView({ behavio
 .sign-logo { width: clamp(26px, 4svh, 44px); margin: 0 auto 2px; opacity: 0; transition: opacity 1s .9s; }
 .sign-word {
   margin: 0; font-family: var(--serif); font-weight: 400; line-height: 1;
-  font-size: clamp(2.4rem, 7.5svh, 5.4rem); letter-spacing: 0.08em;
-  opacity: .25; transition: opacity 1.2s var(--ease) .5s;
+  display: block; height: clamp(44px, 9svh, 96px); width: auto; margin: 0 auto;
+  opacity: .25; transition: opacity 1.2s var(--ease) .5s, filter 1.2s .5s;
 }
 .sign-sub {
   margin: 4px 0 0; font-family: var(--serif); color: var(--gold);
   font-size: clamp(.62rem, 1.5svh, .9rem); letter-spacing: .5em; opacity: .25; transition: opacity 1.2s .8s;
 }
 .lit .sign-word, .lit .sign-sub, .lit .sign-logo { opacity: 1; }
-.lit .sign-word { text-shadow: 0 0 30px rgba(255, 205, 120, .25); }
+.lit .sign-word { filter: drop-shadow(0 0 18px rgba(255, 205, 120, .3)); }
 
 .bays {
   display: grid; grid-template-columns: 1fr 1.05fr 1fr; gap: clamp(10px, 2.4vw, 34px);
@@ -246,20 +301,18 @@ const enter = () => document.getElementById('welcome')?.scrollIntoView({ behavio
 }
 .interior img {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  filter: blur(3px) brightness(.75) sepia(.35); opacity: .85; mix-blend-mode: luminosity;
+  opacity: .9;
 }
 .interior::after { content: ''; position: absolute; inset: 0; background: radial-gradient(70% 50% at 50% 25%, rgba(255,214,150,.55), transparent 70%), linear-gradient(transparent 55%, rgba(40,24,12,.85)); }
 .interior .script { position: relative; z-index: 2; margin: 55% 0 0; font-size: clamp(1.4rem, 4svh, 2.6rem); color: #f7e6ad; text-shadow: 0 2px 12px rgba(0,0,0,.6); opacity: var(--door); }
 .chandelier {
   position: absolute; z-index: 1; top: 8%; left: 50%; width: 46%; aspect-ratio: 2; translate: -50% 0;
   background: radial-gradient(closest-side, #fff8e6, rgba(255,230,170,.6) 40%, transparent);
-  filter: blur(2px);
 }
 .leaf {
   position: absolute; top: 0; bottom: 0; width: 50%;
   background: linear-gradient(#1a1410, #0d0a08);
   border: clamp(4px, .6vw, 8px) solid #b48f48;
-  transition: transform .1s linear;
   backface-visibility: hidden;
 }
 .leaf.l { left: 0; transform-origin: 0 50%; transform: rotateY(calc(var(--door) * -100deg)); }
@@ -320,10 +373,12 @@ const enter = () => document.getElementById('welcome')?.scrollIntoView({ behavio
 .chev::after { content: ''; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; translate: -50% 0; border-radius: 2px; background: var(--gold); animation: wheel 1.8s infinite; }
 @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
 
-.veil { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: radial-gradient(circle at 50% 60%, #2a1c12, #0b0908 70%); opacity: var(--veil); }
+.veil { position: absolute; inset: 0; z-index: 6; pointer-events: none; background: #16100c; opacity: var(--veil); }
 
 @media (max-width: 640px) {
-  .facade { height: 74svh; }
+  .facade { height: 70svh; width: calc(100vw - 32px); bottom: 18svh; }
+  .hint { bottom: max(4svh, env(safe-area-inset-bottom)); white-space: nowrap; }
+  .hint .eyebrow { font-size: .64rem; letter-spacing: .28em; }
   .bays { grid-template-columns: .8fr 1.1fr .8fr; gap: 8px; padding: 0 8px; }
   .window { margin-bottom: 5svh; }
   .etch { display: none; }

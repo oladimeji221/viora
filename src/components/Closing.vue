@@ -9,7 +9,7 @@ const year = new Date().getFullYear()
     <div class="shade" aria-hidden="true" />
     <div class="content">
       <p class="script lux">Luxury</p>
-      <h2 id="closing-title"><span class="small">refined by</span><span class="metal">GRACE</span></h2>
+      <h2 id="closing-title"><span class="small">redefined by</span><span class="metal">GRACE</span></h2>
       <p class="lead">Found your next favourite piece? Send us a message and we’ll take care of the rest.</p>
       <div class="ctas">
         <a class="btn gold" :href="whatsappLink(`Hello ${store.name}, I found something I love!`)" target="_blank" rel="noopener">Order on WhatsApp</a>
@@ -17,7 +17,7 @@ const year = new Date().getFullYear()
       </div>
     </div>
     <footer>
-      <span>© {{ year }} Viora Luxury</span>
+      <span>© {{ year }} {{ store.legalName }}</span>
       <span>Prices shown in Nigerian Naira (₦) · Please confirm availability before payment</span>
     </footer>
   </section>
@@ -31,7 +31,7 @@ const year = new Date().getFullYear()
 .content { padding: 12svh 6vw 14svh; }
 .lux { margin: 0; font-size: clamp(3.4rem, 10vw, 7rem); line-height: .9; color: var(--gold); }
 h2 { margin: 0; display: grid; font-family: var(--serif); font-weight: 400; line-height: .9; }
-.small { font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-style: italic; color: var(--ivory-dim); letter-spacing: .06em; }
+.small { font-size: clamp(1.1rem, 2.4vw, 1.6rem); font-style: italic; color: var(--lilac); letter-spacing: .06em; }
 .metal { font-size: clamp(4rem, 14vw, 10rem); letter-spacing: .06em; }
 .lead { max-width: 30em; margin: 1.4rem auto 2rem; color: var(--ivory-dim); }
 .ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
@@ -41,5 +41,11 @@ footer {
   font-size: .68rem; letter-spacing: .1em; color: rgba(244,236,220,.45);
 }
 @media (min-width: 701px) { footer { padding-right: 170px; } }
-@media (max-width: 700px) { footer { justify-content: center; text-align: center; padding-bottom: 84px; } }
+@media (max-width: 700px) {
+  .content { padding: calc(var(--header) + 40px) var(--gutter) 200px; }
+  .small { margin-top: .9rem; }
+  .lead { line-height: 1.7; }
+  .ctas { flex-direction: column; align-items: stretch; max-width: 320px; margin: 0 auto; gap: 14px; }
+  footer { flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 22px var(--gutter) var(--fab-space); line-height: 1.6; }
+}
 </style>

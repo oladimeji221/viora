@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { store, whatsappLink } from '../config'
-import Logo from './Logo.vue'
+const logo = `${import.meta.env.BASE_URL}brand/logo.webp`
 
 const pretty = (n) => '+' + n.replace(/^(\d{3})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4')
 
@@ -26,10 +26,7 @@ const channels = computed(() => [
 
       <div class="cards">
         <div class="biz front">
-          <Logo class="logo" />
-          <p class="name">VIORA</p>
-          <p class="lux">L U X U R Y</p>
-          <p class="script tag">Luxury refined by Grace</p>
+          <img class="lockup" :src="logo" alt="Viora Luxury Hub Ltd · Luxury Redefined by Grace" loading="lazy" />
         </div>
 
         <div class="biz back">
@@ -72,7 +69,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5vw, 
   opacity: 0;
 }
 .front {
-  display: grid; place-content: center; justify-items: center;
+  display: grid; place-items: center; padding: 18px;
   background: radial-gradient(120% 100% at 30% 0%, #1d1815, #070605);
   border: 1px solid rgba(207,174,103,.3);
   transform: rotate(-6deg) translateY(30px);
@@ -86,7 +83,7 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5vw, 
 .contact.is-in .back { opacity: 1; transform: rotate(3deg); transition-delay: .15s; }
 .biz:hover { transform: rotate(0) translateY(-6px) !important; }
 
-.logo { width: 38px; }
+.lockup { width: auto; height: 100%; max-height: 190px; object-fit: contain; }
 .name { margin: 6px 0 0; font-family: var(--serif); font-size: 2.2rem; letter-spacing: .2em; line-height: 1; background: var(--gold-metal); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lux { margin: 4px 0 0; font-family: var(--serif); font-size: .7rem; letter-spacing: .5em; color: var(--ivory-dim); }
 .tag { margin: 10px 0 0; color: var(--gold); font-size: 1.3rem; }
@@ -99,5 +96,11 @@ h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 5vw, 
 .k { font-size: .64rem; letter-spacing: .18em; text-transform: uppercase; color: rgba(32,23,15,.6); }
 .v { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; transition: color .3s; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .foot { margin: 14px 0 0; font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(32,23,15,.5); }
+@media (max-width: 700px) {
+  .wrap { width: auto; margin: 0 var(--gutter); padding: calc(var(--header) + 40px) 0 var(--fab-space); gap: 40px; }
+  .lead { line-height: 1.7; }
+  .cards { gap: 28px; }
+  .biz { width: 100%; padding: 24px; }
+}
 @media (max-width: 480px) { .biz { aspect-ratio: auto; min-height: 210px; } .back a { grid-template-columns: 20px 74px 1fr; } }
 </style>

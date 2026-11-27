@@ -90,5 +90,12 @@ h2 {
 .rule { margin: 1.1rem 0 .4rem; display: flex; justify-content: center; }
 .rule span { width: 8px; height: 8px; rotate: 45deg; border: 1px solid var(--gold); }
 .small .name { font-size: 1.05rem; color: var(--ivory-dim); }
+@media (max-width: 700px) {
+  .directory { padding: calc(var(--header) + 28px) var(--gutter) var(--fab-space); }
+  .board { padding: 40px 24px 34px; }
+  .list button { padding: .78rem .1rem; gap: .8rem; }
+  .name { font-size: 1.12rem; }
+  .sub { margin-bottom: 1.4rem; }
+}
 @media (max-width: 480px) { .count { display: none; } }
 </style>

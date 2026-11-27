@@ -1,5 +1,6 @@
 <script setup>
 import { photo } from '../config'
+const logo = `${import.meta.env.BASE_URL}brand/logo.webp`
 </script>
 
 <template>
@@ -10,10 +11,8 @@ import { photo } from '../config'
       <div class="copy">
         <p class="eyebrow gold">Welcome to</p>
         <h2 id="welcome-title" class="word">
-          <span class="ghost" aria-hidden="true">Viora</span>
-          <span class="front">Viora</span>
+          <img :src="logo" alt="Viora Luxury Hub Ltd · Luxury Redefined by Grace" width="475" height="560" />
         </h2>
-        <p class="lux">L U X U R Y</p>
         <p class="script hello">A Study in Elegance</p>
         <p class="lead">
           Discover pieces chosen to bring a touch of elegance to your everyday moments and special occasions.
@@ -63,10 +62,8 @@ import { photo } from '../config'
   display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 6vw, 90px); align-items: center;
 }
 .gold { color: var(--gold); margin: 0 0 .4rem; }
-.word { position: relative; margin: 0; font-family: var(--serif); font-weight: 600; line-height: .85; font-size: clamp(4.2rem, 13vw, 10rem); }
-.word .ghost { position: absolute; left: -.04em; top: -.12em; color: rgba(255,255,255,.07); font-size: 1.12em; }
-.word .front { position: relative; color: #fff; }
-.lux { margin: .6rem 0 0; font-family: var(--serif); letter-spacing: .9em; font-size: clamp(.9rem, 1.8vw, 1.3rem); color: var(--ivory-dim); }
+.word { position: relative; margin: .6rem 0 0; line-height: 0; }
+.word img { width: clamp(220px, 24vw, 340px); height: auto; filter: drop-shadow(0 10px 30px rgba(0,0,0,.5)); }
 .hello { margin: 1.4rem 0 .4rem; font-size: clamp(1.8rem, 3.6vw, 2.8rem); color: var(--gold); line-height: 1.1; }
 .lead { max-width: 34em; color: var(--ivory-dim); font-size: clamp(.95rem, 1.2vw, 1.05rem); }
 
@@ -113,9 +110,15 @@ figcaption .script { color: var(--gold); font-size: 1.3em; margin-right: .2em; }
 .welcome.is-in .copy > :nth-child(6) { transition-delay: .6s; }
 
 @media (max-width: 820px) {
-  .wrap { grid-template-columns: 1fr; padding-top: 14svh; text-align: center; }
+  .wrap { grid-template-columns: 1fr; width: auto; margin: 0 var(--gutter); padding: calc(var(--header) + 36px) 0 var(--fab-space); gap: 44px; text-align: center; }
+  .word img { width: min(64vw, 260px); margin: 0 auto; }
+  .hello { margin-top: 1.6rem; }
+  .lead { font-size: .95rem; line-height: 1.75; }
+  .promises { margin-top: 2.4rem; }
+  .promises li { padding: 0 .4rem; font-size: .6rem; letter-spacing: .16em; }
+  figcaption { margin-top: 1.2rem; }
   .lead { margin-inline: auto; }
-  .niche { order: -1; }
+  .niche { order: 1; }
   .arch { width: min(62vw, 300px); }
   .plinth { width: min(70vw, 340px); }
 }

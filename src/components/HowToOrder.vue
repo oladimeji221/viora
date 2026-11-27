@@ -86,7 +86,13 @@ h3 { margin: .3rem 0 .2rem; font-family: var(--serif); font-weight: 600; font-si
 .small { margin: 0; font-size: .75rem; color: rgba(32,23,15,.6); }
 
 @media (max-width: 820px) {
-  .wrap { grid-template-columns: 1fr; }
-  .card { width: min(280px, 80vw); }
+  .wrap { grid-template-columns: 1fr; width: auto; margin: 0 var(--gutter); padding: calc(var(--header) + 40px) 0 var(--fab-space); gap: 56px; }
+  h2 { margin-bottom: 2rem; }
+  .steps { gap: 1.9rem; margin-bottom: 2.4rem; }
+  .steps li { grid-template-columns: 40px 1fr; gap: 16px; }
+  .n { width: 40px; height: 40px; font-size: 1.2rem; }
+  .steps p { line-height: 1.7; }
+  .left .btn { width: 100%; }
+  .card { width: min(290px, 100%); }
 }
 </style>

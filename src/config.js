@@ -3,7 +3,8 @@
 // ─────────────────────────────────────────────────────────────
 export const store = {
   name: 'Viora Luxury',
-  tagline: 'Luxury Refined by Grace',
+  tagline: 'Luxury Redefined by Grace',
+  legalName: 'Viora Luxury Hub Ltd',
 
   // WhatsApp number in international format, digits only (no +, no spaces).
   // e.g. 0803 123 4567  ->  2348031234567

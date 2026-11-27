@@ -1,15 +1,23 @@
 <script setup>
-import { watch } from 'vue'
+import { watch, ref, onMounted, onBeforeUnmount } from 'vue'
 import { photo, currency } from '../config'
 import { useTray } from '../composables/useTray'
 
 const { state, items, remove, clear, total, unpriced, orderLink } = useTray()
 watch(() => state.open, (o) => document.body.classList.toggle('locked', o))
+// keep the button off the entrance so it doesn't cover the "tap to enter" hint
+const shown = ref(false)
+const check = () => {
+  const e = document.getElementById('entrance')
+  shown.value = !e || e.getBoundingClientRect().bottom < window.innerHeight * 1.05
+}
+onMounted(() => { check(); window.addEventListener('scroll', check, { passive: true }) })
+onBeforeUnmount(() => window.removeEventListener('scroll', check))
 const view = (p) => { state.open = false; state.viewing = { product: p, caseId: p.cases[0] } }
 </script>
 
 <template>
-  <button class="fab" :class="{ has: items.length }" @click="state.open = true" :aria-label="`Viewing tray, ${items.length} pieces`">
+  <button class="fab" :class="{ has: items.length, away: !shown }" @click="state.open = true" :aria-label="`Viewing tray, ${items.length} pieces`">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 13h26l-3 11H6z" /><path d="M8 13c0-5 3.6-8 8-8s8 3 8 8" /><circle cx="16" cy="18.5" r="2.4" /></svg>
     <span class="label">Tray</span>
     <span v-if="items.length" class="badge">{{ items.length }}</span>
@@ -62,10 +70,12 @@ const view = (p) => { state.open = false; state.viewing = { product: p, caseId: 
 .fab {
   position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 40;
   display: flex; align-items: center; gap: 8px; padding: 12px 18px 12px 14px; border-radius: 99px;
-  background: rgba(14, 11, 9, .82); border: 1px solid rgba(207,174,103,.45); backdrop-filter: blur(10px);
+  background: rgba(14, 11, 9, .94); border: 1px solid rgba(207,174,103,.45);
   box-shadow: 0 14px 30px -10px rgba(0,0,0,.8);
   transition: transform .3s var(--ease), background .3s;
 }
+.fab.away { opacity: 0; pointer-events: none; transform: translateY(20px); }
+.fab { transition: transform .3s var(--ease), background .3s, opacity .4s; }
 .fab:hover { transform: translateY(-2px); background: rgba(30, 22, 16, .9); }
 .fab svg { width: 22px; height: 22px; fill: none; stroke: var(--gold); stroke-width: 1.4; stroke-linejoin: round; }
 .label { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; }
@@ -76,7 +86,7 @@ const view = (p) => { state.open = false; state.viewing = { product: p, caseId: 
 .fab.has { animation: pop .5s var(--ease); }
 @keyframes pop { 50% { transform: scale(1.08); } }
 
-.scrim { position: fixed; inset: 0; z-index: 70; background: rgba(5,4,3,.6); backdrop-filter: blur(4px); }
+.scrim { position: fixed; inset: 0; z-index: 70; background: rgba(5,4,3,.72); }
 .drawer {
   position: absolute; top: 0; right: 0; bottom: 0; width: min(440px, 100vw);
   display: flex; flex-direction: column; background: #0f0c0a; border-left: 1px solid rgba(207,174,103,.25);

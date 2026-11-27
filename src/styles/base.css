@@ -5,11 +5,15 @@
   --ivory-dim: rgba(244, 236, 220, 0.68);
   --gold: #cfae67;
   --gold-deep: #9a7634;
+  --lilac: #a88ad8; /* tagline purple from the logo, lifted for contrast on dark */
   --gold-metal: linear-gradient(100deg, #8d6a2c 0%, #e9d08f 28%, #b98f43 48%, #f7e6ad 66%, #a17a35 100%);
   --serif: 'Cormorant Garamond', 'Times New Roman', serif;
   --sans: 'Jost', 'Helvetica Neue', Arial, sans-serif;
   --script: 'Pinyon Script', cursive;
   --vh: 100svh;
+  --gutter: clamp(24px, 6vw, 48px);   /* side padding on phones */
+  --header: 64px;
+  --fab-space: 104px;                 /* room kept clear for the Tray button */
   --ease: cubic-bezier(0.22, 0.7, 0.18, 1);
   /* film grain used on velvet, walls and stone */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -19,7 +23,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -42,9 +45,9 @@ a { color: inherit; }
 .room {
   position: relative;
   min-height: var(--vh);
-  scroll-snap-align: start;
   overflow: hidden;
   isolation: isolate;
+  scroll-margin-top: 0;
 }
 
 .grain::after {
@@ -52,21 +55,17 @@ a { color: inherit; }
   position: absolute;
   inset: 0;
   background-image: var(--grain);
-  mix-blend-mode: overlay;
-  opacity: 0.35;
+  opacity: 0.07;
   pointer-events: none;
   z-index: 0;
 }
 
 .metal {
   background: var(--gold-metal);
-  background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: sheen 9s ease-in-out infinite;
 }
-@keyframes sheen { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
 
 .eyebrow {
   font-family: var(--sans);

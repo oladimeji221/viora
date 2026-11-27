@@ -150,9 +150,9 @@ const no = computed(() => String(props.index + 1).padStart(2, '0'))
   background: conic-gradient(from 180deg at 50% 0%, transparent 162deg, rgba(255, 236, 200, .16) 173deg, rgba(255, 240, 210, .26) 180deg, rgba(255, 236, 200, .16) 187deg, transparent 198deg);
   -webkit-mask-image: linear-gradient(#000 40%, transparent 95%);
   mask-image: linear-gradient(#000 40%, transparent 95%);
-  pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  pointer-events: none; opacity: 0;
 }
-.light .beam { mix-blend-mode: soft-light; }
+.light .beam { filter: opacity(.6); }
 .case.is-in .beam { animation: lights-on 1.4s steps(1) calc(var(--n) * 160ms) forwards; }
 @keyframes lights-on { 0% { opacity: 0 } 10% { opacity: 1 } 16% { opacity: .2 } 24% { opacity: 1 } 30% { opacity: .5 } 40%, 100% { opacity: 1 } }
 
@@ -187,7 +187,9 @@ h2 { margin: .25rem 0 .5rem; font-family: var(--serif); font-weight: 400; font-s
   height: var(--h); aspect-ratio: 4 / 5; border-radius: 3px;
   background: #0b0908;
   box-shadow: 0 30px 50px -24px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06);
-  -webkit-box-reflect: below 6px linear-gradient(transparent 78%, rgba(255,255,255,.16));
+}
+@media (min-width: 900px) and (hover: hover) {
+  .frame { -webkit-box-reflect: below 6px linear-gradient(transparent 78%, rgba(255,255,255,.16)); }
 }
 .light .frame { box-shadow: 0 30px 50px -26px rgba(60,40,20,.6), 0 0 0 1px rgba(0,0,0,.08); }
 .frame img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease), filter .6s; }
@@ -201,7 +203,7 @@ h2 { margin: .25rem 0 .5rem; font-family: var(--serif); font-weight: 400; font-s
 .in-tray, .sold {
   position: absolute; left: 10px; top: 10px; padding: .3em .7em; border-radius: 99px;
   font-size: .62rem; letter-spacing: .16em; text-transform: uppercase;
-  background: rgba(11,9,8,.75); color: var(--gold); border: 1px solid rgba(207,174,103,.5); backdrop-filter: blur(6px);
+  background: rgba(11,9,8,.85); color: var(--gold); border: 1px solid rgba(207,174,103,.5);
 }
 .sold { left: auto; right: 10px; color: #f0b6a8; border-color: rgba(240,182,168,.5); }
 
@@ -277,7 +279,21 @@ h2 { margin: .25rem 0 .5rem; font-family: var(--serif); font-weight: 400; font-s
 .count { color: var(--text-dim); font-size: .62rem; }
 
 @media (max-width: 700px) {
-  .case { --h: min(46svh, 84vw); padding-top: 10svh; }
+  .case { --h: min(44svh, 94vw); padding: calc(var(--header) + 44px) 0 var(--fab-space); }
+  .track { top: var(--header); left: var(--gutter); right: var(--gutter); }
+  .plaque { width: auto; margin: 0 var(--gutter) 28px; }
+  h2 { font-size: clamp(1.9rem, 8.4vw, 2.4rem); margin: .4rem 0 .7rem; }
+  .intro { font-size: .93rem; line-height: 1.7; }
+  .shelf { gap: 22px; padding: 18px var(--gutter) 34px; scroll-padding-inline: var(--gutter); }
+  .piece { scroll-snap-align: start; }
+  .tag { right: -8px; top: 10%; min-width: 72px; padding: 12px 8px 7px; }
+  .piece::after { right: 22px; top: calc(10% - 20px); height: 26px; }
+  .price { font-size: .92rem; }
+  .code { font-size: .5rem; }
+  .cap { flex-direction: column; align-items: flex-start; gap: 6px; margin-top: 16px; }
+  .cap h3 { font-size: 1.12rem; }
+  .controls { width: auto; margin: 8px var(--gutter) 0; }
+  .track .lamp:nth-child(n+3) { display: none; }
   .controls { grid-template-columns: 1fr auto; }
   .controls .arrow { display: none; }
 }

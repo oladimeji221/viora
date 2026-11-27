@@ -1,5 +1,5 @@
 <script setup>
-import { cases, productsIn } from '../data/products'
+import { cases, productsIn } from '../data/catalogue'
 
 const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
 const extra = [

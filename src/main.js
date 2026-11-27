@@ -1,6 +1,7 @@
 import { createApp } from 'vue'
 import App from './App.vue'
 import './styles/base.css'
+import { loadCatalogue } from './data/catalogue'
 
 const app = createApp(App)
 
@@ -15,3 +16,4 @@ app.directive('reveal', {
 })
 
 app.mount('#app')
+loadCatalogue()

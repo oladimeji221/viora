@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, onMounted } from 'vue'
-import { productsIn } from '../data/products'
+import { productsIn } from '../data/catalogue'
 import { photo, currency, whatsappLink, store } from '../config'
 import { useTray } from '../composables/useTray'
 

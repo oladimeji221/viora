@@ -1,12 +1,12 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, watchEffect } from 'vue'
 import QRCode from 'qrcode'
 import { store, whatsappLink } from '../config'
 
-const link = whatsappLink(`Hello ${store.name}, I'd like to place an order.`)
+const link = computed(() => whatsappLink(`Hello ${store.name}, I'd like to place an order.`))
 const qr = ref('')
-onMounted(async () => {
-  qr.value = await QRCode.toString(link, {
+watchEffect(async () => {
+  qr.value = await QRCode.toString(link.value, {
     type: 'svg', margin: 0, errorCorrectionLevel: 'M',
     color: { dark: '#1b130aff', light: '#00000000' },
   })

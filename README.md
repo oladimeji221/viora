@@ -8,7 +8,11 @@ A scroll-through jewellery boutique built with Vue 3 + Vite. Customers walk in t
     npm run build        # outputs /dist — upload this folder to any web host
                          # (also works at http://localhost/viora/dist/ under XAMPP)
 
-## Before going live — edit `src/config.js`
+## Dashboard (Sanity + Cloudinary)
+Products, prices, photos, categories and contact details are edited in the dashboard.
+See **DASHBOARD.md** for setup. Until it's connected, the site uses the built-in catalogue below.
+
+## Built-in fallback — `src/config.js`
 - `whatsapp` — real number, digits only (e.g. 2348031234567)
 - `instagram`, `tiktok`, `email`, `phone` — fill in to show them; leave '' to hide
 

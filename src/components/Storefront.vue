@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { photo } from '../config'
+import { photo, store } from '../config'
 import Logo from './Logo.vue'
 
 const el = ref(null)
@@ -127,7 +127,7 @@ const bokeh = Array.from({ length: 10 }, (_, i) => ({
           <div class="window left">
             <div class="display">
               <span class="spot" />
-              <img :src="photo('3383cd92')" alt="Aurelia Leaf Collar Set in the window" />
+              <img :src="photo(store.photos.windowLeft)" alt="Jewellery in the left shop window" />
               <span class="etch">Statement · Bridal</span>
               <span class="glass" />
             </div>
@@ -151,7 +151,7 @@ const bokeh = Array.from({ length: 10 }, (_, i) => ({
           <div class="window right">
             <div class="display">
               <span class="spot" />
-              <img :src="photo('3caf6eaf')" alt="Ice Tennis Case in the window" />
+              <img :src="photo(store.photos.windowRight)" alt="Jewellery in the right shop window" />
               <span class="etch">Gifting · Everyday</span>
               <span class="glass" />
             </div>

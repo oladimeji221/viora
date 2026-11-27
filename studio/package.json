@@ -1,0 +1,20 @@
+{
+  "name": "viora-studio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Viora Luxury dashboard (Sanity Studio)",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev --port 3333",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@sanity/vision": "^5.31.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^5.31.2",
+    "sanity-plugin-cloudinary": "^2.2.0",
+    "styled-components": "^6.7.0"
+  }
+}

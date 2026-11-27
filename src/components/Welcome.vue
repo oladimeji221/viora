@@ -1,5 +1,5 @@
 <script setup>
-import { photo } from '../config'
+import { photo, store } from '../config'
 const logo = `${import.meta.env.BASE_URL}brand/logo.webp`
 </script>
 
@@ -38,7 +38,7 @@ const logo = `${import.meta.env.BASE_URL}brand/logo.webp`
       <figure class="niche" aria-label="Featured piece">
         <div class="arch">
           <span class="beam" aria-hidden="true" />
-          <img :src="photo('img_9134')" :srcset="`${photo('img_9134')} 640w, ${photo('img_9134', 'lg')} 1400w`" sizes="(max-width: 800px) 70vw, 34vw" alt="Crescent Pavé Set displayed on a bust" />
+          <img :src="photo(store.photos.welcomePhoto)" :srcset="`${photo(store.photos.welcomePhoto)} 640w, ${photo(store.photos.welcomePhoto, 'lg')} 1400w`" sizes="(max-width: 800px) 70vw, 34vw" alt="Featured Viora Luxury piece" />
         </div>
         <div class="plinth" />
         <figcaption><span class="script">Select &amp;</span> Order today</figcaption>

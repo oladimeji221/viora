@@ -1,5 +1,5 @@
 import { reactive, computed, watch } from 'vue'
-import { byCode } from '../data/products'
+import { byCode } from '../data/catalogue'
 import { store, currency, whatsappLink } from '../config'
 
 const KEY = 'viora-tray'
@@ -8,7 +8,7 @@ const saved = (() => {
 })()
 
 const state = reactive({
-  codes: saved.filter((c) => byCode(c)),
+  codes: saved, // unknown codes are skipped in `items` (catalogue may still be loading)
   open: false,
   viewing: null, // { product, caseId }
 })

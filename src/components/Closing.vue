@@ -5,7 +5,7 @@ const year = new Date().getFullYear()
 
 <template>
   <section id="closing" class="room closing" v-reveal aria-labelledby="closing-title">
-    <img class="bg" :src="photo('841b42da', 'lg')" alt="" aria-hidden="true" loading="lazy" />
+    <img class="bg" :src="photo(store.photos.closingPhoto, 'lg')" alt="" aria-hidden="true" loading="lazy" />
     <div class="shade" aria-hidden="true" />
     <div class="content">
       <p class="script lux">Luxury</p>

@@ -1,6 +1,6 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { cases } from './data/products'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { cases } from './data/catalogue'
 import SiteHeader from './components/SiteHeader.vue'
 import Storefront from './components/Storefront.vue'
 import Welcome from './components/Welcome.vue'
@@ -12,7 +12,7 @@ import Closing from './components/Closing.vue'
 import ProductCounter from './components/ProductCounter.vue'
 import ViewingTray from './components/ViewingTray.vue'
 
-const sections = [
+const sections = computed(() => [
   { id: 'entrance', label: 'Entrance' },
   { id: 'welcome', label: 'Welcome' },
   { id: 'directory', label: 'Directory' },
@@ -20,7 +20,7 @@ const sections = [
   { id: 'order', label: 'How to order' },
   { id: 'contact', label: 'Contact' },
   { id: 'closing', label: 'Goodbye' },
-]
+])
 
 const current = ref('entrance')
 let io
@@ -29,8 +29,14 @@ onMounted(() => {
     (entries) => entries.forEach((e) => e.isIntersecting && (current.value = e.target.id)),
     { rootMargin: '-45% 0px -45% 0px' },
   )
-  sections.forEach((s) => { const el = document.getElementById(s.id); el && io.observe(el) })
+  observeAll()
 })
+function observeAll() {
+  io.disconnect()
+  sections.value.forEach((s) => { const el = document.getElementById(s.id); el && io.observe(el) })
+}
+// re-watch sections when categories change (e.g. after the dashboard catalogue loads)
+watch(sections, () => nextTick(() => io && observeAll()))
 onBeforeUnmount(() => io?.disconnect())
 </script>
 

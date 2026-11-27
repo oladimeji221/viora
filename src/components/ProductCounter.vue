@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed, watch, onMounted, onBeforeUnmount, nextTick } from 'vue'
-import { cases } from '../data/products'
-import { photo, currency } from '../config'
+import { cases } from '../data/catalogue'
+import { photo, photoKey, currency } from '../config'
 import { useTray, singleOrderLink } from '../composables/useTray'
 
 const { state, has, toggle } = useTray()
@@ -63,7 +63,7 @@ function move(e) {
             @pointerleave="loupe.on = false"
             @click="zoomed = !zoomed"
           >
-            <img :key="p.images[active]" :src="photo(p.images[active], 'lg')" :alt="p.name" />
+            <img :key="photoKey(p.images[active])" :src="photo(p.images[active], 'lg')" :alt="p.name" />
             <span
               v-show="loupe.on && !zoomed"
               class="loupe"
@@ -78,7 +78,7 @@ function move(e) {
             <span class="hint eyebrow">{{ zoomed ? 'Tap to fit' : '' }}<template v-if="!zoomed"><span class="mouse">Hover to inspect · </span>Tap to enlarge</template></span>
           </div>
           <div v-if="p.images.length > 1" class="thumbs">
-            <button v-for="(img, i) in p.images" :key="img" :class="{ on: i === active }" @click="active = i" :aria-label="`Photo ${i + 1}`">
+            <button v-for="(img, i) in p.images" :key="photoKey(img) + i" :class="{ on: i === active }" @click="active = i" :aria-label="`Photo ${i + 1}`">
               <img :src="photo(img)" alt="" loading="lazy" />
             </button>
           </div>

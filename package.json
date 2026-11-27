@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "images": "python3 scripts/optimize-images.py"
+    "images": "python3 scripts/optimize-images.py",
+    "migrate": "node scripts/migrate-to-sanity.mjs",
+    "studio": "cd studio && npm run dev"
   },
   "dependencies": {
     "qrcode": "^1.5.4",
@@ -15,6 +17,7 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.11",
+    "cloudinary": "^2.11.0",
     "vite": "^8.4.0"
   }
 }

@@ -6,8 +6,10 @@ import category from './schemas/category'
 import product from './schemas/product'
 import siteSettings from './schemas/siteSettings'
 
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID
+// Project id and dataset are public (they're also in the website bundle).
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID || '6egp4zqy'
 const dataset = process.env.SANITY_STUDIO_DATASET || 'production'
+// The /admin path is set in sanity.cli.js (project.basePath), not here, so it isn't applied twice.
 
 export default defineConfig({
   name: 'viora',

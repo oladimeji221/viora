@@ -1,5 +1,24 @@
 # Viora dashboard setup (Sanity + Cloudinary)
 
+**Dashboard: https://viora-luxury.vercel.app/admin** — Viora's own dashboard, one password, made for her phone.
+It's part of the website (`admin/`, `src/admin/`) and saves through small server functions in `api/`,
+which hold the Sanity token and Cloudinary secret so they never reach the browser.
+
+Vercel → Settings → Environment Variables needs:
+| Name | Value |
+|---|---|
+| `ADMIN_PASSWORD` | the password she types to log in |
+| `SESSION_SECRET` | any long random text (e.g. `openssl rand -hex 32`) |
+| `SANITY_WRITE_TOKEN` | Sanity token with **Editor** role |
+| `CLOUDINARY_URL` | `cloudinary://API_KEY:API_SECRET@dxvpoebb0` |
+| `VITE_SANITY_PROJECT_ID` / `VITE_SANITY_DATASET` | `6egp4zqy` / `production` |
+
+Locally `npm run dev` runs the dashboard at http://localhost:5173/admin/ using the same names from `.env`.
+Changing `ADMIN_PASSWORD` (or `SESSION_SECRET`, which also logs everyone out) takes effect after a redeploy.
+
+Sanity Studio (`studio/`) is kept as a developer backup: `npm run studio` → http://localhost:3333/admin,
+or `cd studio && npm run deploy` → https://viora.sanity.studio
+
 The dashboard is **Sanity Studio** (in `/studio`). Photos are stored on **Cloudinary**.
 The website reads everything live, so edits appear on the next page load with no redeploy needed.
 
@@ -27,11 +46,13 @@ Re-running is safe (no duplicates), but it **overwrites** dashboard edits to tho
 ## 4. Open / publish the dashboard
 ```
 cd studio && npm install
-npm run dev        # http://localhost:3333
-npm run deploy     # publishes it at https://viora.sanity.studio (pick another name if taken)
+npm run dev        # http://localhost:3333/admin
+npm run deploy     # optional second copy at https://viora.sanity.studio (the main one is /admin)
 ```
 The first time you open a photo field, the Cloudinary plugin asks for the **Cloud name** and **API Key** (stored securely in Sanity, not in code).
 Invite the owner in sanity.io/manage → **Members** (role: Editor) so she can log in with her own email.
+For /admin to log in, the site's URL must be a CORS origin **with credentials allowed** (already set for viora-luxury.vercel.app).
+If you add a custom domain later, add it the same way: `cd studio && npx sanity cors add https://yourdomain.com --credentials`.
 
 ## 5. Connect the live site
 In **Vercel → Project → Settings → Environment Variables** add:

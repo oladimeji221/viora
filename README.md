@@ -9,7 +9,7 @@ A scroll-through jewellery boutique built with Vue 3 + Vite. Customers walk in t
                          # (also works at http://localhost/viora/dist/ under XAMPP)
 
 ## Dashboard (Sanity + Cloudinary)
-Products, prices, photos, categories and contact details are edited in the dashboard.
+Products, prices, photos, categories and contact details are edited in the dashboard at **/admin** (e.g. https://viora-luxury.vercel.app/admin).
 See **DASHBOARD.md** for setup. Until it's connected, the site uses the built-in catalogue below.
 
 ## Built-in fallback — `src/config.js`

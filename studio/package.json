@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "sanity dev --port 3333",
     "build": "sanity build",
-    "deploy": "sanity deploy"
+    "deploy": "SANITY_STUDIO_BASE_PATH=/ sanity deploy"
   },
   "dependencies": {
     "@sanity/vision": "^5.31.2",

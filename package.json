@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "images": "python3 scripts/optimize-images.py",
     "migrate": "node scripts/migrate-to-sanity.mjs",
-    "studio": "cd studio && npm run dev"
+    "studio": "cd studio && npm run dev",
+    "build:studio": "cd studio && npm ci --no-audit --no-fund && npx sanity build dist --yes"
   },
   "dependencies": {
     "qrcode": "^1.5.4",

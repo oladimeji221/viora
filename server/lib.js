@@ -2,7 +2,9 @@
 // Secrets live only in environment variables — never sent to the browser.
 import crypto from 'node:crypto'
 
-const env = (k, d) => process.env[k] || d
+// values pasted into a dashboard sometimes pick up spaces, line breaks or quotes — ignore those
+const tidy = (v) => (typeof v === 'string' ? v.trim().replace(/^["'`]+|["'`]+$/g, '').trim() : v)
+const env = (k, d) => tidy(process.env[k]) || d
 export const PROJECT = () => env('SANITY_PROJECT_ID', '6egp4zqy')
 export const DATASET = () => env('SANITY_DATASET', 'production')
 const API_VERSION = 'v2024-10-01'
@@ -55,7 +57,7 @@ export function guard(req, res) {
 export function passwordOk(given) {
   const real = env('ADMIN_PASSWORD', '')
   if (!real || typeof given !== 'string') return false
-  const a = crypto.createHash('sha256').update(given).digest()
+  const a = crypto.createHash('sha256').update(given.trim()).digest()
   const b = crypto.createHash('sha256').update(real).digest()
   return crypto.timingSafeEqual(a, b)
 }

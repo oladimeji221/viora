@@ -1,0 +1,1211 @@
+{
+ "_note": "Batch 2 (Dec 2026) from ~/Downloads/new_jewelry. Photos are referenced by file name. Skipped files are the same photos already in the shop, plus one non-jewellery screenshot.",
+ "skip": [
+  "2853c549-f59e-4a28-9b9b-e57a039cc5d9.JPG",
+  "cf33454d-6436-496d-8630-23cbd9f61a56.JPG",
+  "e07d89aa-de10-4dce-9c29-479c9f2c3e55.JPG",
+  "CC65838D-69A2-470E-BA7E-5CE382EC1EDA.JPG"
+ ],
+ "newCategory": {
+  "_id": "category-rings",
+  "title": "Rings",
+  "slug": "rings",
+  "short": "Rings",
+  "wall": "emerald",
+  "order": 4,
+  "intro": "Pavé cocktail rings and sculptural statement pieces, made to be noticed with every gesture."
+ },
+ "addToExisting": [
+  {
+   "code": "VL-BOX-001",
+   "photos": [
+    "061e2eb1-5429-42bb-a8d2-a5245b04fbb9.JPG"
+   ]
+  },
+  {
+   "code": "VL-BRC-004",
+   "photos": [
+    "14d04f74-2030-4aa4-afba-65e6ec4d0403.JPG"
+   ]
+  },
+  {
+   "code": "VL-BRC-008",
+   "photos": [
+    "1cfdb412-3688-4a2b-9da6-8ae77e89bdb1.JPG"
+   ]
+  },
+  {
+   "code": "VL-SET-009",
+   "photos": [
+    "3304ef74-8c0e-4f6a-a81c-719cbd35daa7.JPG"
+   ]
+  },
+  {
+   "code": "VL-BRC-007",
+   "photos": [
+    "3dff0e4f-16af-4a47-b423-819868f57a2f.JPG"
+   ]
+  },
+  {
+   "code": "VL-EVD-004",
+   "photos": [
+    "5c880850-9156-43b3-96f1-a31b50ac0190.JPG"
+   ]
+  },
+  {
+   "code": "VL-SET-007",
+   "photos": [
+    "a1710db7-a441-4cc6-b43a-c071d3a93cf0.JPG",
+    "46710809-25a1-4f44-8eb2-3523a6045346.JPG"
+   ]
+  }
+ ],
+ "products": [
+  {
+   "photos": [
+    "3cfb83d5-9c92-43d0-bf84-ba73091484a4.JPG"
+   ],
+   "code": "VL-SET-001",
+   "name": "Celeste Crystal Set",
+   "price": 60000,
+   "cases": [
+    "statement",
+    "bridal"
+   ],
+   "includes": [
+    "Necklace",
+    "Drop earrings"
+   ],
+   "description": "A striking crystal statement necklace with coordinating drop earrings, designed for occasions that call for extra glamour."
+  },
+  {
+   "photos": [
+    "53d6ddd1-42db-49c9-babe-94f4d20c4f28.JPG"
+   ],
+   "code": "VL-SET-002",
+   "name": "Floral Radiance Set",
+   "price": 45000,
+   "cases": [
+    "statement",
+    "bridal"
+   ],
+   "includes": [
+    "Necklace",
+    "Earrings",
+    "Bracelet"
+   ],
+   "description": "A floral-inspired crystal necklace with matching earrings and bracelet for a graceful, occasion-ready look."
+  },
+  {
+   "photos": [
+    "692b98d3-0dc9-408c-86a0-1d44d0b66cbc.JPG"
+   ],
+   "code": "VL-SET-003",
+   "name": "Golden Sculpted Set",
+   "price": 40000,
+   "cases": [
+    "everyday",
+    "statement"
+   ],
+   "includes": [
+    "Necklace",
+    "Bracelet",
+    "Earrings"
+   ],
+   "description": "A coordinated gold-tone necklace, bracelet and earrings with bold cylindrical details for a confident, polished finish."
+  },
+  {
+   "photos": [
+    "4e563264-6d85-409f-ba9b-fbd73d08d3cb.JPG",
+    "f50e6c77-4fd3-4288-99d2-0394788966ac.JPG",
+    "d4e4415e-3249-4128-8172-d17099f6ca67.JPG",
+    "27b57ce3-0b5b-41ec-af9b-1ac1b1903ee8.JPG"
+   ],
+   "code": "VL-SET-010",
+   "name": "Golden Fringe Collar Set",
+   "cases": [
+    "statement",
+    "bridal"
+   ],
+   "includes": [
+    "Collar necklace",
+    "Cuff",
+    "Earrings"
+   ],
+   "description": "A rich gold-tone collar finished with a cascading fringe, paired with a matching cuff and fringe earrings."
+  },
+  {
+   "photos": [
+    "138ab7f9-263f-4b22-967c-3de7ffffef89.JPG"
+   ],
+   "code": "VL-SET-011",
+   "name": "Two-Tone Mosaic Collar Set",
+   "cases": [
+    "statement"
+   ],
+   "includes": [
+    "Collar necklace",
+    "Bangle",
+    "Earrings"
+   ],
+   "description": "A bold collar of gold and silver-tone links set with crystals, with a coordinating bangle and earrings."
+  },
+  {
+   "photos": [
+    "22bed91a-0865-4e94-9c24-4fddc57f4097.JPG"
+   ],
+   "code": "VL-SET-012",
+   "name": "Noir Crystal V-Set",
+   "cases": [
+    "statement"
+   ],
+   "includes": [
+    "V necklace",
+    "Bangle",
+    "Drop earrings"
+   ],
+   "description": "A silver-tone V necklace of black and clear crystals, with a matching bangle and linear drop earrings."
+  },
+  {
+   "photos": [
+    "3a68c3fe-87c0-4939-8d72-094a38b74695.JPG"
+   ],
+   "code": "VL-SET-013",
+   "name": "Gold Pavé Collar Set",
+   "cases": [
+    "statement",
+    "bridal"
+   ],
+   "includes": [
+    "Collar necklace",
+    "Bangle",
+    "Earrings"
+   ],
+   "description": "A gold-tone collar with a crystal-set centrepiece, finished with a matching bangle and drop earrings."
+  },
+  {
+   "photos": [
+    "5c1ef9f4-d8d7-49f6-9636-895f66025321.JPG"
+   ],
+   "code": "VL-SET-014",
+   "name": "Woven Gold Collar Set",
+   "cases": [
+    "statement"
+   ],
+   "includes": [
+    "Collar necklace",
+    "Bangle",
+    "Earrings"
+   ],
+   "description": "Fine gold-tone strands woven into a sculptural collar with a crystal accent, with a matching bangle and earrings."
+  },
+  {
+   "photos": [
+    "5c76d6df-95fa-4e2b-b64f-053a3cd50165.JPG"
+   ],
+   "code": "VL-SET-015",
+   "name": "Silver Geometric Collar Set",
+   "cases": [
+    "bridal",
+    "statement"
+   ],
+   "includes": [
+    "Necklace",
+    "Bracelet",
+    "Earrings"
+   ],
+   "description": "A silver-tone crystal collar that narrows into a geometric V, paired with a crystal bracelet and earrings."
+  },
+  {
+   "photos": [
+    "bbf6d2fa-26e9-4cd3-afdc-ad05c1b0fb07.JPG"
+   ],
+   "code": "VL-SET-016",
+   "name": "Golden Laurel Collar Set",
+   "cases": [
+    "statement",
+    "bridal"
+   ],
+   "includes": [
+    "Collar necklace",
+    "Bangle",
+    "Earrings"
+   ],
+   "description": "Gold-tone laurel leaves set with clear and blue crystals, with a matching bangle and earrings."
+  },
+  {
+   "photos": [
+    "c1d37169-ead0-4430-b89a-61ffa4e93f49.JPG"
+   ],
+   "code": "VL-SET-017",
+   "name": "Silver Swirl Crystal Set",
+   "cases": [
+    "bridal"
+   ],
+   "includes": [
+    "Necklace",
+    "Bangle",
+    "Earrings"
+   ],
+   "description": "A slim silver-tone crystal necklace with a sweeping swirl pendant, matching bangle and earrings."
+  },
+  {
+   "photos": [
+    "c86d405d-83f6-42d3-acee-274e31288622.JPG"
+   ],
+   "code": "VL-SET-018",
+   "name": "Pavé Ball Necklace Set",
+   "cases": [
+    "bridal",
+    "necklaces"
+   ],
+   "includes": [
+    "Necklace",
+    "Bracelet",
+    "Drop earrings"
+   ],
+   "description": "A silver-tone necklace of pavé crystal beads, with a matching bracelet and drop earrings."
+  },
+  {
+   "photos": [
+    "c96adafb-65d5-4d27-906d-88ed456bc43f.JPG"
+   ],
+   "code": "VL-SET-019",
+   "name": "Yellow Blossom Collar Set",
+   "cases": [
+    "statement"
+   ],
+   "includes": [
+    "Collar necklace",
+    "Earrings"
+   ],
+   "description": "A gold-tone collar scattered with yellow crystal blossoms, paired with matching earrings."
+  },
+  {
+   "photos": [
+    "cf3def32-58ce-4791-9dd7-50329fda563b.JPG"
+   ],
+   "code": "VL-SET-020",
+   "name": "Citrine Leaf Collar",
+   "cases": [
+    "statement"
+   ],
+   "includes": [
+    "Collar necklace",
+    "Hoop earrings"
+   ],
+   "description": "A clear crystal collar trimmed with yellow crystal leaves, paired with sparkling hoop earrings."
+  },
+  {
+   "photos": [
+    "f8bef6a0-6e82-4358-a1c0-608309baa060.JPG"
+   ],
+   "code": "VL-SET-021",
+   "name": "Champagne Crystal Set",
+   "cases": [
+    "bridal",
+    "statement"
+   ],
+   "includes": [
+    "Necklace",
+    "Bangle",
+    "Drop earrings"
+   ],
+   "description": "A champagne crystal necklace with an ornate centrepiece, matching bangle and drop earrings."
+  },
+  {
+   "photos": [
+    "ffc78f20-081e-4f9b-b6f6-9010998ffc4a.JPG"
+   ],
+   "code": "VL-EVD-005",
+   "name": "Twisted Rope Set",
+   "cases": [
+    "everyday"
+   ],
+   "includes": [
+    "Necklace",
+    "Bangle",
+    "Earrings"
+   ],
+   "description": "A gold-tone rope chain with a two-tone twisted centrepiece, matching bangle and earrings."
+  },
+  {
+   "photos": [
+    "e3a914c4-7633-4794-b952-5a43e86ef6be 2.JPG"
+   ],
+   "code": "VL-EVD-006",
+   "name": "Clover Chain Set",
+   "cases": [
+    "everyday",
+    "gifting"
+   ],
+   "includes": [
+    "Necklace",
+    "Bracelet",
+    "Stud earrings"
+   ],
+   "description": "A gold-tone curb chain with a crystal clover pendant, matching bracelet and clover studs."
+  },
+  {
+   "photos": [
+    "686e6685-e812-49ee-9aed-f9c3b6ac2c0f.JPG"
+   ],
+   "code": "VL-EVD-007",
+   "name": "Silver Cuban Link Set",
+   "cases": [
+    "everyday"
+   ],
+   "includes": [
+    "Chain",
+    "Bracelet",
+    "Earrings"
+   ],
+   "description": "A chunky silver-tone Cuban link chain with matching bracelet and link earrings."
+  },
+  {
+   "photos": [
+    "7a846d28-2183-46d4-963b-037a91770d5c.JPG",
+    "37e136bd-cff2-4d00-a3ad-10c80c25c289.JPG"
+   ],
+   "code": "VL-NEC-010",
+   "name": "Layered Gold Chain Set",
+   "cases": [
+    "necklaces",
+    "everyday"
+   ],
+   "includes": [
+    "Layered necklace",
+    "Bangle",
+    "Earrings"
+   ],
+   "description": "Several fine gold-tone chains layered together, with a matching bangle and earrings."
+  },
+  {
+   "photos": [
+    "09a15660-c0cc-4393-8e8c-d2d3b6a4eea1.JPG",
+    "d65fed43-0c67-48a8-aa67-e32c54e68252.JPG"
+   ],
+   "code": "VL-BRD-001",
+   "name": "Pearl Vine Collar Set",
+   "cases": [
+    "bridal",
+    "necklaces"
+   ],
+   "includes": [
+    "Open collar",
+    "Pearl drop earrings"
+   ],
+   "description": "A silver-tone open collar of crystal vines finished with pearl-style drops, with pearl drop earrings."
+  },
+  {
+   "photos": [
+    "94766c8e-25cf-4a51-ae60-f3e34c4debc6.JPG",
+    "c99d4833-ef99-430c-9746-0d6f35b09e9b.JPG"
+   ],
+   "code": "VL-BRD-002",
+   "name": "Crystal Rose Pearl Drop Set",
+   "cases": [
+    "bridal"
+   ],
+   "includes": [
+    "Necklace",
+    "Drop earrings"
+   ],
+   "description": "A silver-tone crystal necklace with a rose pendant and pearl-style drop, paired with matching drop earrings."
+  },
+  {
+   "photos": [
+    "b47eb275-90b7-45b1-a653-16432d90b003.JPG",
+    "1277ca2e-dcef-459b-8b9f-ccb354251f0f.JPG",
+    "8c00df8e-7c03-40a9-8b69-1834dac58c60.JPG"
+   ],
+   "code": "VL-NEC-011",
+   "name": "Turquoise Pearl Triple Strand",
+   "cases": [
+    "necklaces",
+    "bridal"
+   ],
+   "includes": [
+    "Three-strand necklace",
+    "Earrings"
+   ],
+   "description": "Three strands of pearl-style beads held by turquoise-tone crystal clasps, with matching earrings."
+  },
+  {
+   "photos": [
+    "16d50100-80aa-4e53-bf48-39c76cb23a0e.JPG"
+   ],
+   "code": "VL-NEC-012",
+   "name": "Coral Station Necklace",
+   "cases": [
+    "necklaces"
+   ],
+   "includes": [
+    "Long necklace",
+    "Drop earrings"
+   ],
+   "description": "A long gold-tone chain set with coral-tone stones, with matching drop earrings."
+  },
+  {
+   "photos": [
+    "5e6addaf-1bb6-484c-8a71-2562a1908ff9.JPG"
+   ],
+   "code": "VL-NEC-013",
+   "name": "Tri-Tone Station Chain",
+   "cases": [
+    "necklaces"
+   ],
+   "includes": [
+    "Long necklace",
+    "Earrings"
+   ],
+   "description": "A long chain with gold, silver and rose-tone stations, paired with gold-tone earrings."
+  },
+  {
+   "photos": [
+    "a7ec96a9-1a21-46b6-af2d-33079eebb421.JPG"
+   ],
+   "code": "VL-NEC-014",
+   "name": "Gemstone Bead Long Necklace",
+   "cases": [
+    "necklaces"
+   ],
+   "includes": [
+    "Long necklace",
+    "Drop earrings"
+   ],
+   "description": "A long strand of pearl-style and colourful stone-style beads, with matching drop earrings."
+  },
+  {
+   "photos": [
+    "03beade3-ffdd-432b-83a1-773d64a3c43a 2.JPG"
+   ],
+   "code": "VL-EAR-001",
+   "name": "Tri-Tone Filigree Ball Drops",
+   "cases": [
+    "earrings"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Gold, silver and rose-tone beads ending in an openwork filigree ball."
+  },
+  {
+   "photos": [
+    "df99ede1-c492-443c-9eeb-0618b36363b4 2.JPG",
+    "0dd3b9b5-f144-481c-92eb-36365dff0bd3.JPG"
+   ],
+   "code": "VL-EAR-002",
+   "name": "Silver Swirl Statement Earrings",
+   "cases": [
+    "earrings",
+    "bridal"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Bold silver-tone swirls covered in pavé crystals, for evenings that call for sparkle."
+  },
+  {
+   "photos": [
+    "218b3834-1b5f-4240-b1ac-b2c3803b124d 2.JPG"
+   ],
+   "code": "VL-EAR-003",
+   "name": "Baguette Pear Drop Earrings",
+   "cases": [
+    "earrings",
+    "bridal"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Large pear-shaped drops of pavé and baguette crystals in a silver-tone setting."
+  },
+  {
+   "photos": [
+    "3a949ab0-c1da-4192-8f16-e6613556e043 2.JPG"
+   ],
+   "code": "VL-EAR-004",
+   "name": "Gold Knot Ball Drop Earrings",
+   "cases": [
+    "earrings"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "A sculpted gold-tone knot holding a textured gold-tone ball drop."
+  },
+  {
+   "photos": [
+    "4d505414-ea4b-4665-afb9-2f1689b87ac8.JPG"
+   ],
+   "code": "VL-EAR-005",
+   "name": "Chandelier Teardrop Earrings",
+   "cases": [
+    "earrings",
+    "bridal"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Teardrop chandelier earrings layered with crystals in a soft rose-tone setting."
+  },
+  {
+   "photos": [
+    "5d74eb7e-99ef-4420-b75b-c204671f708c 2.JPG"
+   ],
+   "code": "VL-EAR-006",
+   "name": "Tri-Tone Cascade Drop Earrings",
+   "cases": [
+    "earrings"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Long drops of gold, silver and rose-tone beads falling from a gold-tone top."
+  },
+  {
+   "photos": [
+    "6396295a-a4c3-4b23-9455-a94560b751aa.JPG",
+    "a262ab96-46fa-4145-a913-99bb74c642bd.JPG"
+   ],
+   "code": "VL-EAR-007",
+   "name": "Golden Leaf Filigree Drops",
+   "cases": [
+    "earrings"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "A sculpted gold-tone leaf above an openwork filigree teardrop."
+  },
+  {
+   "photos": [
+    "6997de7d-39ae-47f0-95a0-db3f2136046d 2.JPG"
+   ],
+   "code": "VL-EAR-008",
+   "name": "Twisted Gold Hoops",
+   "cases": [
+    "earrings",
+    "everyday"
+   ],
+   "includes": [
+    "Hoop earrings"
+   ],
+   "description": "Large twisted gold-tone hoops: an easy everyday statement."
+  },
+  {
+   "photos": [
+    "77627297-1c38-4fb0-9d82-23f3eb1728eb.JPG"
+   ],
+   "code": "VL-EAR-009",
+   "name": "Rose Swirl Earrings",
+   "cases": [
+    "earrings"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Rose-tone textured swirls traced with a line of coloured crystals."
+  },
+  {
+   "photos": [
+    "799c62b1-cefa-4dee-ba0c-5b15ac2a0bd4.JPG"
+   ],
+   "code": "VL-EAR-010",
+   "name": "Lattice Pear Drop Earrings",
+   "cases": [
+    "earrings",
+    "bridal"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Silver-tone pear drops of pavé crystals with an openwork lattice centre."
+  },
+  {
+   "photos": [
+    "881fcd77-6425-4722-b3ff-409e4ad5c679.JPG",
+    "accaf689-a410-4e2b-ab1b-ac146bd10deb.JPG"
+   ],
+   "code": "VL-EAR-011",
+   "name": "Rosebud Drop Earrings",
+   "cases": [
+    "earrings"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "A polished rose-tone bud above a textured twisted drop."
+  },
+  {
+   "photos": [
+    "95dd3a62-3737-40e1-9c4d-38fa5ad9b547 2.JPG"
+   ],
+   "code": "VL-EAR-012",
+   "name": "Silver Pavé Dome Studs",
+   "cases": [
+    "earrings",
+    "bridal"
+   ],
+   "includes": [
+    "Stud earrings"
+   ],
+   "description": "Large silver-tone domes covered in pavé crystals and ringed with baguettes."
+  },
+  {
+   "photos": [
+    "9f621615-48a8-4946-814b-30622d1760a4.JPG"
+   ],
+   "code": "VL-EAR-013",
+   "name": "Filigree Shell Earrings & Ring",
+   "cases": [
+    "earrings",
+    "rings"
+   ],
+   "includes": [
+    "Earrings",
+    "Ring"
+   ],
+   "description": "Rose-tone filigree shell earrings shown with a matching openwork statement ring."
+  },
+  {
+   "photos": [
+    "a7da3a75-a18d-4d26-baa3-a1464ad7ad0d.JPG"
+   ],
+   "code": "VL-EAR-014",
+   "name": "Gold Pavé Shell Earrings",
+   "cases": [
+    "earrings"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Ridged shell shapes in gold-tone, filled with pavé crystals."
+  },
+  {
+   "photos": [
+    "ac86a11f-fe01-41ce-b323-78b1d5047e14 2.JPG"
+   ],
+   "code": "VL-EAR-015",
+   "name": "Gold Pavé Knot Earrings",
+   "cases": [
+    "earrings"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Looping gold-tone knots lined with pavé crystals around a crystal dome."
+  },
+  {
+   "photos": [
+    "c098029c-4ba6-4c09-809c-24b617ac4a28 2.JPG"
+   ],
+   "code": "VL-EAR-016",
+   "name": "Gold Teardrop Loop Earrings",
+   "cases": [
+    "earrings",
+    "everyday"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Two textured gold-tone loops stacked into a graceful teardrop."
+  },
+  {
+   "photos": [
+    "c1754b1b-700c-4567-8188-6945e8e22edc.JPG"
+   ],
+   "code": "VL-EAR-017",
+   "name": "Filigree Ball & Swirl Earrings",
+   "cases": [
+    "earrings"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Filigree ball drops in mixed metal tones, photographed alongside rose-tone swirl earrings."
+  },
+  {
+   "photos": [
+    "cdf74cd0-b009-4583-88b2-3bb647f6568f 2.JPG"
+   ],
+   "code": "VL-EAR-018",
+   "name": "Gold Filigree Twist Earrings",
+   "cases": [
+    "earrings"
+   ],
+   "includes": [
+    "Earrings"
+   ],
+   "description": "Openwork gold-tone twists set with small crystals, falling from a gold-tone stud."
+  },
+  {
+   "photos": [
+    "e3580832-8529-44a1-a3b0-5c1f97570e21.JPG",
+    "3f2832c5-cb4f-4211-b238-8b2753213e63.JPG"
+   ],
+   "code": "VL-BRC-011",
+   "name": "Tri-Tone Serpent Wrap Bracelet",
+   "cases": [
+    "bracelets"
+   ],
+   "includes": [
+    "Wrap bracelet"
+   ],
+   "description": "A coiled serpent-style wrap in gold, silver and rose tones, set with crystals."
+  },
+  {
+   "photos": [
+    "4acd1295-f661-4b2c-b243-385c41964441.JPG"
+   ],
+   "code": "VL-BRC-012",
+   "name": "Silver Crystal Cuff",
+   "cases": [
+    "bracelets",
+    "bridal"
+   ],
+   "includes": [
+    "Cuff"
+   ],
+   "description": "A wide silver-tone cuff patterned with clear crystals."
+  },
+  {
+   "photos": [
+    "573f077c-c6cf-4c72-af3d-0af841fac927.JPG"
+   ],
+   "code": "VL-BRC-013",
+   "name": "Gold Leaf Cuff",
+   "cases": [
+    "bracelets"
+   ],
+   "includes": [
+    "Cuff"
+   ],
+   "description": "A wide gold-tone cuff of textured leaf shapes."
+  },
+  {
+   "photos": [
+    "5eb1b19d-c417-4342-816d-55d01a5f7978.JPG"
+   ],
+   "code": "VL-BRC-014",
+   "name": "Horseshoe Bangle Duo",
+   "cases": [
+    "bracelets",
+    "everyday"
+   ],
+   "includes": [
+    "Two bangles"
+   ],
+   "description": "Two gold-tone bangles with horseshoe clasps and pavé crystal accents."
+  },
+  {
+   "photos": [
+    "952f9bab-5c26-4731-93e8-a43a72be3ce5.JPG"
+   ],
+   "code": "VL-BRC-015",
+   "name": "Braided Gold Cuff",
+   "cases": [
+    "bracelets",
+    "everyday"
+   ],
+   "includes": [
+    "Cuff"
+   ],
+   "description": "A gold-tone cuff of braided strands: simple, warm and easy to wear."
+  },
+  {
+   "photos": [
+    "f9dc5e1b-6463-48c0-9d1e-6521b7baebb5.JPG"
+   ],
+   "code": "VL-BRC-016",
+   "name": "Horseshoe & Rope Bangle Stack",
+   "cases": [
+    "bracelets"
+   ],
+   "includes": [
+    "Bangle stack"
+   ],
+   "description": "A pavé horseshoe bangle stacked with twisted gold-tone rope bangles."
+  },
+  {
+   "photos": [
+    "09f61373-d4d5-40ab-b675-886de32850ca.JPG"
+   ],
+   "code": "VL-RNG-001",
+   "name": "Ice Blue Pavé Ring",
+   "cases": [
+    "rings"
+   ],
+   "includes": [
+    "Ring"
+   ],
+   "description": "A sculptural cocktail ring covered in ice-blue and clear pavé crystals."
+  },
+  {
+   "photos": [
+    "77e7d575-2797-4635-a3a8-4d08182b5126.JPG"
+   ],
+   "code": "VL-RNG-002",
+   "name": "Pavé Dome Cocktail Ring",
+   "cases": [
+    "rings"
+   ],
+   "includes": [
+    "Ring"
+   ],
+   "description": "A tall dome ring of layered pavé crystal bands."
+  },
+  {
+   "photos": [
+    "887085a4-01da-47cb-8089-f6f50368e37e.JPG"
+   ],
+   "code": "VL-RNG-003",
+   "name": "Pavé Swirl Rings",
+   "cases": [
+    "rings"
+   ],
+   "includes": [
+    "Rings"
+   ],
+   "description": "Swirling pavé crystal rings with a sculptural, layered finish."
+  },
+  {
+   "photos": [
+    "031d896e-8545-43d5-bb03-4b607457e9d3.JPG"
+   ],
+   "code": "VL-BOX-002",
+   "name": "Ivory Two-Tier Jewellery Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Mirrored lid",
+    "Lift-out tray",
+    "Drawer"
+   ],
+   "description": "An ivory case with an oval mirror, lift-out tray and lower drawer."
+  },
+  {
+   "photos": [
+    "037c84a5-ea68-41db-950d-a34fba8280eb.JPG",
+    "3d73eb14-a1e2-4cb0-bff3-32939fc6af71.JPG"
+   ],
+   "code": "VL-BOX-003",
+   "name": "Blush Lockable Jewellery Case",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Mirrored lid",
+    "Trays",
+    "Drawers",
+    "Lock"
+   ],
+   "description": "A blush textured case with a mirrored lid, trays, pull-out drawers and a lock."
+  },
+  {
+   "photos": [
+    "072bed07-b3de-4e60-88ba-7e7dd644b060.JPG"
+   ],
+   "code": "VL-BOX-004",
+   "name": "Crimson Jewellery Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Mirrored lid",
+    "Trays",
+    "Drawers"
+   ],
+   "description": "A crimson case with a soft ivory interior, mirrored lid and pull-out drawers."
+  },
+  {
+   "photos": [
+    "12b113d2-4ba4-4a18-a528-df7944d6f1a3.JPG",
+    "4af03601-727c-4b01-85b8-ff84461c702d.JPG"
+   ],
+   "code": "VL-BOX-005",
+   "name": "Black Watch Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Watch box"
+   ],
+   "description": "A glossy black watch box with a cushioned interior and polished clasp."
+  },
+  {
+   "photos": [
+    "2bda201d-b71e-45b2-9818-6979068cac80.JPG"
+   ],
+   "code": "VL-BOX-006",
+   "name": "Peach Mirrored Jewellery Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Mirrored lid",
+    "Compartments"
+   ],
+   "description": "A peach jewellery box with a mirrored lid and neatly divided compartments."
+  },
+  {
+   "photos": [
+    "2c70a31a-0a62-444d-9ac2-58a338b47e1f.JPG",
+    "a09ec80c-a297-430c-a205-cfa487966413.JPG"
+   ],
+   "code": "VL-BOX-007",
+   "name": "Noir Jewellery Cabinet",
+   "cases": [
+    "boxes"
+   ],
+   "includes": [
+    "Mirrored top",
+    "Side doors",
+    "Drawers"
+   ],
+   "description": "A black jewellery cabinet with a blush interior, mirrored top, side necklace doors and drawers."
+  },
+  {
+   "photos": [
+    "3cdad1b2-1b50-4d33-b5c8-ba874b31f048.JPG",
+    "ae07fc1a-f5d8-410a-bcd7-7ea2ca2ae097.JPG"
+   ],
+   "code": "VL-BOX-008",
+   "name": "Blush Travel Jewellery Case",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Travel case"
+   ],
+   "description": "A compact blush case with ring rolls and compartments, made for travelling."
+  },
+  {
+   "photos": [
+    "3eff26a1-3c19-4d71-8479-bc67f338869e.JPG"
+   ],
+   "code": "VL-BOX-009",
+   "name": "Sage Green Jewellery Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Trays",
+    "Drawer"
+   ],
+   "description": "A sage green textured box with necklace hooks, ring rows and a lower drawer."
+  },
+  {
+   "photos": [
+    "4091dc36-a6ed-4cac-8a96-6926914feba0.JPG",
+    "696bf7f3-bdf4-41ca-a639-f3f5ef59690a.JPG"
+   ],
+   "code": "VL-BOX-010",
+   "name": "Powder Blue Jewellery Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Mirrored lid",
+    "Tray",
+    "Drawer"
+   ],
+   "description": "A powder blue case with a mirrored lid, lift-out tray and lower drawer."
+  },
+  {
+   "photos": [
+    "4a1026cd-e006-42ac-8afb-68de033f0263.JPG"
+   ],
+   "code": "VL-BOX-011",
+   "name": "Cream Tiered Jewellery Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Mirrored lid",
+    "Tiers",
+    "Drawer"
+   ],
+   "description": "A cream textured box with a mirrored lid, opening tiers and a drawer."
+  },
+  {
+   "photos": [
+    "4c5d86c5-2ad4-473d-839d-ad839277288c.JPG",
+    "60e19665-64cf-41a5-8507-e1d1dce1ec99.JPG"
+   ],
+   "code": "VL-BOX-012",
+   "name": "Watch & Jewellery Case Set",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Watch cases"
+   ],
+   "description": "Lacquered watch and jewellery cases with cushioned slots and soft linings."
+  },
+  {
+   "photos": [
+    "599db9fb-6684-4a32-b357-4536bcd82790.JPG"
+   ],
+   "code": "VL-BOX-013",
+   "name": "Crimson Glass-Top Jewellery Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Glass lid",
+    "Drawers"
+   ],
+   "description": "A crimson box with a glass display lid and pull-out drawers."
+  },
+  {
+   "photos": [
+    "5ac66bd1-dd23-479f-aabc-44c014e3a7bf.JPG",
+    "8833e53e-a85c-4691-a300-b2d13f26d30c.JPG"
+   ],
+   "code": "VL-BOX-014",
+   "name": "Champagne Briefcase Jewellery Case",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Mirrored lid",
+    "Trays",
+    "Handle"
+   ],
+   "description": "A champagne briefcase-style case with a carry handle, mirrored lid and trays."
+  },
+  {
+   "photos": [
+    "66f4f744-5725-468a-9e5c-61eb44ecd473.JPG",
+    "d32d1566-9d82-4b80-891f-f7d76a479596.JPG",
+    "e93978bb-30cf-4f23-b9df-f124c2db789c.JPG",
+    "18de11f8-7d1b-49b3-8741-6b390a21f7e4.JPG"
+   ],
+   "code": "VL-BOX-015",
+   "name": "Ivory Woven Tiered Jewellery Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Mirrored lid",
+    "Tiers",
+    "Drawer"
+   ],
+   "description": "An ivory woven-texture box with a mirrored lid, swing-out tiers and a drawer."
+  },
+  {
+   "photos": [
+    "8ce180d4-917f-4332-a135-87813bfc296a.JPG"
+   ],
+   "code": "VL-BOX-016",
+   "name": "Sage Grand Jewellery Chest",
+   "cases": [
+    "boxes"
+   ],
+   "includes": [
+    "Mirrored lid",
+    "Ring rows",
+    "Drawers"
+   ],
+   "description": "A large sage chest with a mirrored lid, ring rows and several pull-out drawers."
+  },
+  {
+   "photos": [
+    "9731b0c4-66b6-4fe7-8590-ebdd63c17e0d.JPG"
+   ],
+   "code": "VL-BOX-017",
+   "name": "Mint Jewellery Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Glass lid",
+    "Drawer"
+   ],
+   "description": "A mint green box with a clear display lid, gold-tone ring clasp and drawer."
+  },
+  {
+   "photos": [
+    "b4c41c3b-fa5a-49bb-9f60-a4471e3abb9a.JPG",
+    "dfbe03ab-995e-4312-8a8d-cf5c2e2f68bb.JPG"
+   ],
+   "code": "VL-BOX-018",
+   "name": "Coral Mirrored Jewellery Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Mirrored lid",
+    "Compartments"
+   ],
+   "description": "A coral velvet-touch box with a mirrored lid and ring and earring compartments."
+  },
+  {
+   "photos": [
+    "c6419ef4-cbed-49f1-94bb-6434130b5791.JPG"
+   ],
+   "code": "VL-BOX-019",
+   "name": "Blush Bow Jewellery Chest",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Jewellery chest"
+   ],
+   "description": "A blush chest-shaped jewellery box finished with a decorative bow."
+  },
+  {
+   "photos": [
+    "ce660b4c-87de-4c38-96be-b7992aae29c4.JPG"
+   ],
+   "code": "VL-BOX-020",
+   "name": "Six-Slot Watch Box",
+   "cases": [
+    "boxes",
+    "gifting"
+   ],
+   "includes": [
+    "Watch box"
+   ],
+   "description": "A black watch box with a glass lid and six cushioned slots."
+  },
+  {
+   "photos": [
+    "14764cb6-00b8-4050-a969-57a7c60c7e93.JPG"
+   ],
+   "code": "VL-GFT-005",
+   "name": "Midnight Gold Case",
+   "cases": [
+    "gifting",
+    "statement"
+   ],
+   "includes": [
+    "Necklace",
+    "Earrings",
+    "Bracelet",
+    "Ring",
+    "Velvet presentation case"
+   ],
+   "description": "Black and gold-tone crystal jewellery presented as a complete set in a navy velvet case."
+  }
+ ]
+}
